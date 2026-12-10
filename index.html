@@ -40,7 +40,7 @@
 <section class="hero is-link is-fullheight video">
   <div class="hero-video">
     <video playsinline autoplay muted loop poster="./static/images/Fig.1.png">
-      <source src="./static/videos/hero_background.mp4?v=3" type="video/mp4">
+      <source src="./static/videos/hero_background.mp4?v=4" type="video/mp4">
     </video>
   </div>
   <div class="overlay"></div>
@@ -95,13 +95,41 @@
             propose to learn a unified humanoid policy from fall recovery to locomotion (UniReLo) across heterogeneous
             field terrains. Terrain-conditioned recovery guidance evaluates the evolving support state using a
             terrain-relative support representation and support-feasibility assessment to derive recovery progress.
-            UniReLo then leverages continuously gated multi-scale motion priors to modulate frame-, sequence-, and
-            gait-level adversarial supervision according to this progress, preserving the distinct temporal structures of
-            recovery and locomotion without requiring fixed-threshold switching. Simulation and outdoor real-world
-            experiments demonstrate that UniReLo can deliver stable and continuous recovery-to-locomotion behaviors for
-            humanoids across diverse field terrains.
+            During training, this shared recovery progress coordinates task-reward interpolation and
+            continuously gates adversarial motion supervision at three temporal scales (single-frame, short-window, and
+            long-window) through motion-prior reward fusion and policy-sample weighting in discriminator training. At
+            deployment, a single proprioceptive policy unifies fall recovery and subsequent locomotion without explicit
+            mode switching. Simulation and outdoor real-world experiments demonstrate that UniReLo can deliver
+            stable and continuous recovery-to-locomotion behaviors for humanoids across diverse field terrains.
           </p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== METHOD OVERVIEW ===================== -->
+<section class="section">
+  <div class="container" style="max-width: 960px; margin: 0 auto;">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-two-thirds">
+        <h2 class="title is-2">Method Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            UniReLo formulates fall recovery as restoring a terrain-compatible support state capable of sustaining
+            subsequent locomotion, rather than merely attaining an upright posture. Terrain-conditioned recovery
+            guidance derives a continuous recovery-progress measure that jointly coordinates task rewards and
+            multi-scale adversarial motion supervision. Terrain&ndash;pose plasticity-aware initialization further
+            emphasizes challenging and terrain-sensitive fallen configurations during training. At deployment, only a
+            single proprioceptive policy is required.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column has-text-centered">
+        <img src="./static/images/Fig.2.png?v=3" alt="UniReLo method overview" style="width: 100%; border-radius: 10px;" />
       </div>
     </div>
   </div>
@@ -114,25 +142,24 @@
     <div class="columns is-centered">
       <div class="column is-full-width">
         <h2 class="title is-2" style="text-align: center; padding-bottom: 10px;">
-          Recovery-to-Locomotion
+          Unified Recovery-to-Locomotion
         </h2>
         <p class="content is-medium" style="text-align: center; padding-bottom: 20px;">
-          Under external kicks and fall-inducing conditions, <strong style="color:#13c253; font-weight:800;">UniReLo</strong>
-          either absorbs a mild disturbance while maintaining stable locomotion (<em>Robustness</em>), or recovers from a
-          strong perturbation or fallen posture and seamlessly resumes walking (<em>Recovery-to-Locomotion</em>) &mdash;
-          across indoor, grass, and slope terrains.
+          UniReLo handles external disturbances and fall recovery within a single policy. Under moderate perturbations,
+          the robot maintains locomotion through coordinated whole-body adjustment and adaptive foot placement.
+          Following fall-inducing disturbances, it performs whole-body recovery, establishes terrain-compatible support,
+          and resumes commanded locomotion across diverse real-world terrains.
         </p>
-        <h3 class="title is-3" style="text-align: center; padding-bottom: 5px;">Recovery-to-Locomotion</h3>
         <div class="columns">
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Recovery-to-Locomotion &middot; Indoor</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/recovery_to_locomotion_indoor.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/recovery_to_locomotion_indoor.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Recovery-to-Locomotion &middot; Grass</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/recovery_to_locomotion_grass_new.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/recovery_to_locomotion_grass_new.mp4?v=9" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
         <br>
@@ -140,12 +167,12 @@
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Recovery-to-Locomotion &middot; Slope 5&deg;</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/recovery_to_locomotion_slope5.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/recovery_to_locomotion_slope5.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Recovery-to-Locomotion &middot; Slope 10&deg;</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/recovery_to_locomotion_slope10.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/recovery_to_locomotion_slope10.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
       </div>
@@ -160,37 +187,42 @@
         <h2 class="title is-2" style="text-align: center; padding-bottom: 10px;">
           Real-World Recovery Across Challenging Terrains
         </h2>
+        <p class="content is-medium" style="text-align: center; padding-bottom: 20px;">
+          The same simulation-trained policy is deployed on a physical Unitree G1 humanoid across indoor flat ground,
+          loose gravel, soft grass, and inclined terrains, without terrain-specific retuning. The robot adapts its
+          recovery posture and support configuration to the underlying terrain before resuming commanded locomotion.
+        </p>
         <div class="columns">
           <div class="column has-text-centered">
-            <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Locomotion &middot; Indoor</h3>
+            <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Indoor Flat Ground</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/locomotion_indoor.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/locomotion_indoor.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
-            <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Locomotion &middot; Grass</h3>
+            <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Soft Grass</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/locomotion_grass.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/locomotion_grass.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
         <br>
         <div class="columns">
           <div class="column has-text-centered">
-            <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Locomotion &middot; Gravel</h3>
+            <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Loose Gravel</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/locomotion_greval.mp4?v=2" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/locomotion_gravel.mp4?v=8" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
-            <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Locomotion &middot; Slope 10&deg;</h3>
+            <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">10&deg; Slope</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/locomotion_slope10.mp4?v=2" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/locomotion_slope10.mp4?v=3" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
         <br>
         <div class="columns is-centered">
           <div class="column has-text-centered is-half">
-            <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Locomotion &middot; Slope 15&deg;</h3>
+            <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">15&deg; Slope</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/locomotion_slope15.mp4?v=2" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/locomotion_slope15.mp4?v=3" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
       </div>
@@ -211,12 +243,12 @@
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Stand Up from Supine</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/recovery_supine.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/recovery_supine.mp4?v=8" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Stand Up from Side-Lying</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/recovery_sidelying.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/recovery_sidelying.mp4?v=8" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
       </div>
@@ -230,18 +262,23 @@
     <div class="columns is-centered">
       <div class="column is-full-width">
         <h2 class="title is-2" style="text-align: center; padding-bottom: 10px;">
-          Robustness
+          Disturbance Rejection
         </h2>
-                <div class="columns">
+        <p class="content is-medium" style="text-align: center; padding-bottom: 20px;">
+          Under moderate external disturbances, UniReLo maintains commanded locomotion through coordinated whole-body
+          regulation and adaptive foot placement. Disturbance rejection is handled by the same unified policy without
+          invoking a separate recovery controller.
+        </p>
+        <div class="columns">
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Robustness &middot; Indoor</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/Robustness_indoor.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/Robustness_indoor.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Robustness &middot; Grass</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/Robustness_grass.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/Robustness_grass.mp4?v=7" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
         <br>
@@ -249,7 +286,7 @@
           <div class="column is-two-thirds has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Robustness &middot; Slope 5&deg;</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/Robustness_slope5.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/Robustness_slope5.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
 
@@ -271,14 +308,15 @@
           Simulation Results
         </h2>
         <p class="content is-medium" style="text-align: center; padding-bottom: 20px;">
-          Zero-shot MuJoCo simulation counterparts of the real-world experiments above, covering locomotion across
-          terrains, robustness/recovery-to-locomotion under perturbations, and multi-posture recovery.
+          Simulation experiments illustrate recovery-to-locomotion behaviors across diverse terrains, initial fallen
+          configurations, and external disturbances. The unified policy generates terrain-dependent recovery motions and
+          transitions to commanded locomotion without posture-specific motion scripts or explicit behavioral switching.
         </p>
 
-        <!-- Simulation Robustness & Recovery-to-Locomotion -->
+        <!-- Recovery under External Disturbances -->
         <br><br>
         <h3 class="title is-3" style="text-align: center; padding-bottom: 5px;">
-          Simulation Robustness &amp; Recovery-to-Locomotion
+          Recovery under External Disturbances
         </h3>
         <p class="content is-medium" style="text-align: center; padding-bottom: 15px;">
           MuJoCo simulation of the same external-kick conditions.
@@ -287,29 +325,29 @@
           <div class="column has-text-centered">
             <h4 class="title is-4" style="margin-bottom: 8px; font-size: large;">Robustness</h4>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/sim_Robustness_indoor.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/sim_Robustness_indoor.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
             <h4 class="title is-4" style="margin-bottom: 8px; font-size: large;">Recovery-to-Locomotion</h4>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/sim_recovery_to_locomotion_indoor.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/sim_recovery_to_locomotion_indoor.mp4?v=2" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
 
-        <!-- Simulation Locomotion Across Terrains -->
+        <!-- Terrain-Dependent Recovery and Locomotion -->
         <h3 class="title is-3" style="text-align: center; padding-bottom: 5px;">
-          Simulation Locomotion Across Terrains
+          Terrain-Dependent Recovery and Locomotion
         </h3>
         <div class="columns sim-grid">
           <div class="column has-text-centered">
             <h4 class="title is-4" style="margin-bottom: 8px; font-size: large;">Locomotion &middot; Flat</h4>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/sim_locomotion_indoor.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/sim_locomotion_indoor.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
             <h4 class="title is-4" style="margin-bottom: 8px; font-size: large;">Locomotion &middot; Gravel</h4>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/sim_locomotion_greval.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/sim_locomotion_greval.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
         <br>
@@ -317,29 +355,29 @@
           <div class="column has-text-centered">
             <h4 class="title is-4" style="margin-bottom: 8px; font-size: large;">Locomotion &middot; Slope 10&deg;</h4>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/sim_locomotion_slope10.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/sim_locomotion_slope10.mp4?v=1" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
             <h4 class="title is-4" style="margin-bottom: 8px; font-size: large;">Locomotion &middot; Slope 15&deg;</h4>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/sim_locomotion_slope15.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/sim_locomotion_slope15.mp4?v=2" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
 
-        <!-- Simulation Multi-Posture Recovery -->
+        <!-- Recovery across Fallen Configurations -->
         <br><br>
         <h3 class="title is-3" style="text-align: center; padding-bottom: 5px;">
-          Simulation Multi-Posture Recovery
+          Recovery across Fallen Configurations
         </h3>
         <div class="columns sim-grid">
           <div class="column has-text-centered">
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/sim_recovery_to_locomotion_1.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/sim_recovery_to_locomotion_1.mp4?v=1" width="100%" style="border-radius:10px;"></video>
             <p style="margin-top: 8px; font-weight: 600;">Stand Up from Supine</p>
           </div>
           <div class="column has-text-centered">
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/sim_recovery_to_locomotion_2.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/sim_recovery_to_locomotion_2.mp4?v=1" width="100%" style="border-radius:10px;"></video>
             <p style="margin-top: 8px; font-weight: 600;">Stand Up from Prone</p>
           </div>
         </div>
@@ -347,13 +385,58 @@
         <div class="columns sim-grid">
           <div class="column has-text-centered">
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/sim_recovery_to_locomotion_3.mp4" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/sim_recovery_to_locomotion_3.mp4?v=1" width="100%" style="border-radius:10px;"></video>
             <p style="margin-top: 8px; font-weight: 600;">Stand Up from Side-Lying</p>
           </div>
           <div class="column has-text-centered">
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/sim_recovery_to_locomotion_4.mp4" width="100%" style="border-radius:10px;"></video>
-            <p style="margin-top: 8px; font-weight: 600;">Stand Up from Curled</p>
+              src="./static/videos/sim_recovery_to_locomotion_4.mp4?v=1" width="100%" style="border-radius:10px;"></video>
+            <p style="margin-top: 8px; font-weight: 600;">Irregular Fallen Configuration</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== UNSEEN TERRAINS ===================== -->
+<section class="section">
+  <div class="container" style="max-width: 1100px; margin: 0 auto;">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-2" style="text-align: center; padding-bottom: 4px;">
+          Generalization to Unseen Terrains
+        </h2>
+        <p class="content is-medium" style="text-align: center; padding-bottom: 20px;">
+          A single frozen UniReLo policy is evaluated on held-out terrain conditions without terrain-specific retuning,
+          including irregular gravel, 18&deg; downhill and 20&deg; uphill slopes, and traversal along the contour of a 15&deg;
+          slope. The policy retains recovery-to-running capability across these challenging conditions under a forward
+          velocity command of 2.5 m/s in the quantitative evaluation.
+        </p>
+        <div class="columns sim-grid">
+          <div class="column has-text-centered">
+            <h4 class="title is-4" style="margin-bottom: 8px; font-size: large;">Gravel (Hard)</h4>
+            <video autoplay muted loop playsinline controls preload="auto"
+              src="./static/videos/unseen_gravel.mp4?v=2" width="100%" style="border-radius:10px;"></video>
+          </div>
+          <div class="column has-text-centered">
+            <h4 class="title is-4" style="margin-bottom: 8px; font-size: large;">Slope 15&deg; &middot; Traverse</h4>
+            <video autoplay muted loop playsinline controls preload="auto"
+              src="./static/videos/unseen_slope15_traverse.mp4" width="100%" style="border-radius:10px;"></video>
+          </div>
+        </div>
+        <br>
+        <div class="columns sim-grid">
+          <div class="column has-text-centered">
+            <h4 class="title is-4" style="margin-bottom: 8px; font-size: large;">Slope 18&deg; &middot; Descent</h4>
+            <video autoplay muted loop playsinline controls preload="auto"
+              src="./static/videos/unseen_slope20_descent.mp4" width="100%" style="border-radius:10px;"></video>
+          </div>
+          <div class="column has-text-centered">
+            <h4 class="title is-4" style="margin-bottom: 8px; font-size: large;">Slope 20&deg; &middot; Ascent</h4>
+            <video autoplay muted loop playsinline controls preload="auto"
+              src="./static/videos/unseen_slope20_ascent.mp4" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
       </div>

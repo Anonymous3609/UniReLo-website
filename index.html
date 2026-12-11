@@ -196,12 +196,12 @@
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Indoor Flat Ground</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/locomotion_indoor.mp4?v=1" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/locomotion_indoor.mp4?v=4" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Soft Grass</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/locomotion_grass.mp4?v=1" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/locomotion_grass.mp4?v=4" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
         <br>
@@ -209,12 +209,12 @@
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">Loose Gravel</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/locomotion_gravel.mp4?v=8" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/locomotion_gravel.mp4?v=11" width="100%" style="border-radius:10px;"></video>
           </div>
           <div class="column has-text-centered">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">10&deg; Slope</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/locomotion_slope10.mp4?v=3" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/locomotion_slope10.mp4?v=6" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
         <br>
@@ -222,7 +222,7 @@
           <div class="column has-text-centered is-half">
             <h3 class="title is-3" style="margin-bottom: 10px; font-size: x-large;">15&deg; Slope</h3>
             <video autoplay muted loop playsinline controls preload="auto"
-              src="./static/videos/locomotion_slope15.mp4?v=3" width="100%" style="border-radius:10px;"></video>
+              src="./static/videos/locomotion_slope15.mp4?v=6" width="100%" style="border-radius:10px;"></video>
           </div>
         </div>
       </div>
@@ -409,10 +409,8 @@
           Generalization to Unseen Terrains
         </h2>
         <p class="content is-medium" style="text-align: center; padding-bottom: 20px;">
-          A single frozen UniReLo policy is evaluated on held-out terrain conditions without terrain-specific retuning,
-          including irregular gravel, 18&deg; downhill and 20&deg; uphill slopes, and traversal along the contour of a 15&deg;
-          slope. The policy retains recovery-to-running capability across these challenging conditions under a forward
-          velocity command of 2.5 m/s in the quantitative evaluation.
+          Zero-shot generalization to unseen terrains, including irregular gravel, a 15&deg; cross-slope,
+          and 18&deg; downhill and 20&deg; uphill slopes.
         </p>
         <div class="columns sim-grid">
           <div class="column has-text-centered">
